@@ -4,6 +4,7 @@ package com.piseth.java.school.addressservice.controller;
 import com.piseth.java.school.addressservice.domain.enumeration.AdminLevel;
 import com.piseth.java.school.addressservice.dto.AdminAreaCreateRequest;
 import com.piseth.java.school.addressservice.dto.AdminAreaResponse;
+import com.piseth.java.school.addressservice.dto.AdminAreaSlimResponse;
 import com.piseth.java.school.addressservice.dto.AdminAreaUpdateRequest;
 import com.piseth.java.school.addressservice.service.AdminAreaService;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +39,15 @@ public class AdminAreaController {
             @RequestParam(required = false) String parentCode
             ){
         return service.list(level, parentCode);
+
+    }
+
+    @GetMapping("/slim")
+    public Flux<AdminAreaSlimResponse> listSlim(
+            @RequestParam(required = false)AdminLevel level,
+            @RequestParam(required = false) String parentCode
+    ){
+        return service.listSlim(level, parentCode);
 
     }
 

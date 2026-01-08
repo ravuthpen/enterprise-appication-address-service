@@ -15,6 +15,7 @@ public class CorsConfig {
 
         CorsConfiguration config = new CorsConfiguration();
         config.addAllowedOrigin("http://localhost:4200");
+        config.addAllowedOrigin("http://localhost:4300");
 
         //url base
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

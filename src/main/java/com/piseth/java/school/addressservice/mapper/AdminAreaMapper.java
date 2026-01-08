@@ -4,6 +4,7 @@ package com.piseth.java.school.addressservice.mapper;
 import com.piseth.java.school.addressservice.domain.AdminArea;
 import com.piseth.java.school.addressservice.dto.AdminAreaCreateRequest;
 import com.piseth.java.school.addressservice.dto.AdminAreaResponse;
+import com.piseth.java.school.addressservice.dto.AdminAreaSlimResponse;
 import com.piseth.java.school.addressservice.dto.AdminAreaUpdateRequest;
 import org.mapstruct.*;
 
@@ -68,6 +69,7 @@ public interface AdminAreaMapper {
 
     // mapper entity to dto
     AdminAreaResponse toResponse(AdminArea entity);
+    AdminAreaSlimResponse toSlimResponse(AdminArea entity);
 
     //    @Mapping(target = "path", ignore = true)
     //    @Mapping(target = "createAt", ignore = true)
