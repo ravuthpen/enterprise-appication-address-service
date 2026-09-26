@@ -1,0 +1,12 @@
+server.port=8082
+spring.application.name=addressservice
+spring.data.mongodb.host=localhost
+spring.data.mongodb.port=27017
+spring.data.mongodb.database=address
+spring.data.mongodb.username=root
+spring.data.mongodb.password=root
+spring.data.mongodb.authentication-database=admin
+
+logging.level.root=INFO
+logging.level.com.fund.server=DEBUG
+
