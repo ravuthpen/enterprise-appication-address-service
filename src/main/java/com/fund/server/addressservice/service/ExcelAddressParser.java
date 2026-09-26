@@ -4,7 +4,7 @@ import com.fund.server.addressservice.dto.ParsedRow;
 import org.springframework.http.codec.multipart.FilePart;
 import reactor.core.publisher.Flux;
 
-public interface ExcelAdminAreaParser {
+public interface ExcelAddressParser {
 
    Flux<ParsedRow> parse(FilePart file);
 }

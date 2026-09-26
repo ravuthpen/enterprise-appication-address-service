@@ -1,8 +1,8 @@
-package com.piseth.java.school.addressservice.service.helper;
+package com.fund.server.addressservice.service.helper;
 
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
-import com.piseth.java.school.addressservice.exception.ClassifiableError;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.exception.ClassifiableError;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.support.WebExchangeBindException;

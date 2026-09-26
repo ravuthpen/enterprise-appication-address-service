@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice.config;
+package com.fund.server.addressservice.config;
 
 
 import org.springframework.context.annotation.Configuration;

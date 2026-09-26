@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice.dto;
+package com.fund.server.addressservice.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

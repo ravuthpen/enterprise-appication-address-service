@@ -1,12 +1,9 @@
 package com.fund.server.addressservice.controller;
 
 
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
-import com.fund.server.addressservice.dto.AdminAreaCreateRequest;
-import com.fund.server.addressservice.dto.AdminAreaResponse;
-import com.fund.server.addressservice.dto.AdminAreaSlimResponse;
-import com.fund.server.addressservice.dto.AdminAreaUpdateRequest;
-import com.fund.server.addressservice.service.AdminAreaService;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
+import com.fund.server.addressservice.dto.*;
+import com.fund.server.addressservice.service.AddressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -14,28 +11,28 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("api/admin-areas")
+@RequestMapping("api/v1/address")
 @RequiredArgsConstructor
-public class AdminAreaController {
+public class AddressController {
 
-    private final AdminAreaService service;
+    private final AddressService service;
 
     // function create we use mono
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Mono<AdminAreaResponse> create(@RequestBody AdminAreaCreateRequest request){
+    public Mono<AddressResponse> create(@RequestBody AddressCreateRequest request){
         return service.create(request);
     }
 
     @GetMapping("/{code}")
-    public Mono<AdminAreaResponse> get(@PathVariable String code){
+    public Mono<AddressResponse> get(@PathVariable String code){
         return service.get(code);
     }
 
     //get list
     @GetMapping
-    public Flux<AdminAreaResponse> list(
-            @RequestParam(required = false)AdminLevel level,
+    public Flux<AddressResponse> list(
+            @RequestParam(required = false) AddressLevel level,
             @RequestParam(required = false) String parentCode
             ){
         return service.list(level, parentCode);
@@ -43,8 +40,8 @@ public class AdminAreaController {
     }
 
     @GetMapping("/slim")
-    public Flux<AdminAreaSlimResponse> listSlim(
-            @RequestParam(required = false)AdminLevel level,
+    public Flux<AddressSlimResponse> listSlim(
+            @RequestParam(required = false) AddressLevel level,
             @RequestParam(required = false) String parentCode
     ){
         return service.listSlim(level, parentCode);
@@ -59,7 +56,7 @@ public class AdminAreaController {
 
     @PutMapping("/{code}")
     @ResponseStatus(HttpStatus.OK)
-    public Mono<AdminAreaResponse> update(@PathVariable String code, @RequestBody AdminAreaUpdateRequest request){
+    public Mono<AddressResponse> update(@PathVariable String code, @RequestBody AddressUpdateRequest request){
         return service.update(code, request);
     }
 }

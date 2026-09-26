@@ -1,11 +1,11 @@
-package com.piseth.java.school.addressservice.mapper;
+package com.fund.server.addressservice.mapper;
 
-import com.piseth.java.school.addressservice.dto.AdminAreaCreateRequest;
-import com.piseth.java.school.addressservice.dto.ParsedRow;
+import com.fund.server.addressservice.dto.AddressCreateRequest;
+import com.fund.server.addressservice.dto.ParsedRow;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface ParsedRowMapper {
 
-    AdminAreaCreateRequest toCreateRequest(ParsedRow row);
+    AddressCreateRequest toCreateRequest(ParsedRow row);
 }

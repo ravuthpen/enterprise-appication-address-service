@@ -1,21 +1,18 @@
 package com.fund.server.addressservice.service;
 
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
-import com.fund.server.addressservice.dto.AdminAreaCreateRequest;
-import com.fund.server.addressservice.dto.AdminAreaResponse;
-import com.fund.server.addressservice.dto.AdminAreaSlimResponse;
-import com.fund.server.addressservice.dto.AdminAreaUpdateRequest;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
+import com.fund.server.addressservice.dto.*;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-public interface AdminAreaService {
+public interface AddressService {
 
-    Mono<AdminAreaResponse> create(AdminAreaCreateRequest dto);
-    Mono<AdminAreaResponse> get(String code);
+    Mono<AddressResponse> create(AddressCreateRequest dto);
+    Mono<AddressResponse> get(String code);
     Mono<Void> delete(String code);
-    Mono<AdminAreaResponse> update(String code, AdminAreaUpdateRequest dto);
+    Mono<AddressResponse> update(String code, AddressUpdateRequest dto);
 
     //response when user get list
-    Flux<AdminAreaResponse> list(AdminLevel level, String parentCode);
-    Flux<AdminAreaSlimResponse> listSlim(AdminLevel level, String parentCode);
+    Flux<AddressResponse> list(AddressLevel level, String parentCode);
+    Flux<AddressSlimResponse> listSlim(AddressLevel level, String parentCode);
 }

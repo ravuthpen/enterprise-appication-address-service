@@ -1,8 +1,8 @@
-package com.piseth.java.school.addressservice.exception;
+package com.fund.server.addressservice.exception;
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
 
-public class ChildrenExistsException extends AdminAreaException{
+public class ChildrenExistsException extends AddressException {
     public ChildrenExistsException(String code) {
 
         super(Outcome.VALIDATION,"Has Children: Can not delete AdminArea: "+code);

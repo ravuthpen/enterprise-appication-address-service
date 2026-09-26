@@ -1,17 +1,17 @@
 package com.fund.server.addressservice.service.impl;
 
-import com.fund.server.addressservice.domain.AdminArea;
+import com.fund.server.addressservice.domain.Address;
 import com.fund.server.addressservice.domain.enumeration.Outcome;
 import com.fund.server.addressservice.dto.*;
-import com.fund.server.addressservice.mapper.AdminAreaMapper;
+import com.fund.server.addressservice.mapper.AddressMapper;
 import com.fund.server.addressservice.mapper.ParsedRowMapper;
 import com.fund.server.addressservice.mapper.UploadSummaryMapper;
-import com.fund.server.addressservice.service.AdminAreaImportService;
-import com.fund.server.addressservice.service.AdminAreaService;
-import com.fund.server.addressservice.service.ExcelAdminAreaParser;
+import com.fund.server.addressservice.service.AddressImportService;
+import com.fund.server.addressservice.service.AddressService;
+import com.fund.server.addressservice.service.ExcelAddressParser;
 import com.fund.server.addressservice.service.helper.ImportAccumulator;
 import com.fund.server.addressservice.service.helper.RowErrorClassifier;
-import com.fund.server.addressservice.validator.AdminAreaValidator;
+import com.fund.server.addressservice.validator.AddressValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.codec.multipart.FilePart;
 import org.springframework.stereotype.Service;
@@ -19,12 +19,12 @@ import reactor.core.publisher.Mono;
 
 @Service
 @RequiredArgsConstructor
-public class AdminAreaImportServiceImpl implements AdminAreaImportService {
-    private final ExcelAdminAreaParser parser;
+public class AddressImportServiceImpl implements AddressImportService {
+    private final ExcelAddressParser parser;
     private final ParsedRowMapper parsedRowMapper;
-    private final AdminAreaMapper adminAreaMapper;
-    private final AdminAreaValidator validator;
-    private final AdminAreaService adminAreaService;
+    private final AddressMapper addressMapper;
+    private final AddressValidator validator;
+    private final AddressService addressService;
     private final RowErrorClassifier rowErrorClassifier;
     private final UploadSummaryMapper uploadSummaryMapper;
     @Override
@@ -40,7 +40,7 @@ public class AdminAreaImportServiceImpl implements AdminAreaImportService {
     }
     private Mono<RowResult> handleRow(final ParsedRow row, boolean dryRun){
 
-        AdminAreaCreateRequest createRequest = parsedRowMapper.toCreateRequest(row);
+        AddressCreateRequest createRequest = parsedRowMapper.toCreateRequest(row);
         return validate(createRequest)
                 .then(maybeCreate(createRequest, dryRun))
                 .map(ok -> RowResult.inserted())
@@ -52,18 +52,18 @@ public class AdminAreaImportServiceImpl implements AdminAreaImportService {
                 });
 
     }
-    private Mono<Boolean> maybeCreate(final AdminAreaCreateRequest req, boolean dryRun){
+    private Mono<Boolean> maybeCreate(final AddressCreateRequest req, boolean dryRun){
         if(dryRun){
             return Mono.just(Boolean.TRUE);
         }
-        return adminAreaService.create(req)
+        return addressService.create(req)
                 .thenReturn(Boolean.TRUE);
     }
 
-    private Mono<Void> validate(final AdminAreaCreateRequest req){
+    private Mono<Void> validate(final AddressCreateRequest req){
         return Mono.fromRunnable(()->{
-            AdminArea adminArea = adminAreaMapper.toEntity(req);
-            validator.validator(adminArea);
+            Address address = addressMapper.toEntity(req);
+            validator.validator(address);
 
         });
     }

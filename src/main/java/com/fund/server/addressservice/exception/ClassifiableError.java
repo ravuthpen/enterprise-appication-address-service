@@ -1,6 +1,6 @@
-package com.piseth.java.school.addressservice.exception;
+package com.fund.server.addressservice.exception;
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
 
 public interface ClassifiableError {
     Outcome getOutcome();

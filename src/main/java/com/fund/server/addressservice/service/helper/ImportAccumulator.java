@@ -1,7 +1,7 @@
-package com.piseth.java.school.addressservice.service.helper;
+package com.fund.server.addressservice.service.helper;
 
-import com.piseth.java.school.addressservice.dto.RowError;
-import com.piseth.java.school.addressservice.dto.RowResult;
+import com.fund.server.addressservice.dto.RowError;
+import com.fund.server.addressservice.dto.RowResult;
 import lombok.Getter;
 
 import java.util.ArrayList;

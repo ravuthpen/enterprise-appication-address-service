@@ -1,6 +1,6 @@
-package com.piseth.java.school.addressservice.dto;
+package com.fund.server.addressservice.dto;
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

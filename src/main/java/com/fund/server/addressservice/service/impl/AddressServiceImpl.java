@@ -1,19 +1,16 @@
 package com.fund.server.addressservice.service.impl;
 
-import com.fund.server.addressservice.domain.AdminArea;
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
-import com.fund.server.addressservice.dto.AdminAreaCreateRequest;
-import com.fund.server.addressservice.dto.AdminAreaResponse;
-import com.fund.server.addressservice.dto.AdminAreaSlimResponse;
-import com.fund.server.addressservice.dto.AdminAreaUpdateRequest;
-import com.fund.server.addressservice.exception.AdminAreaNotFoundException;
+import com.fund.server.addressservice.domain.Address;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
+import com.fund.server.addressservice.dto.*;
+import com.fund.server.addressservice.exception.AddressNotFoundException;
 import com.fund.server.addressservice.exception.ChildrenExistsException;
-import com.fund.server.addressservice.exception.DuplicateAdminAreaException;
+import com.fund.server.addressservice.exception.DuplicateAddressException;
 import com.fund.server.addressservice.exception.ParentNotFoundException;
-import com.fund.server.addressservice.mapper.AdminAreaMapper;
-import com.fund.server.addressservice.repository.AdminAreaRepository;
-import com.fund.server.addressservice.service.AdminAreaService;
-import com.fund.server.addressservice.validator.AdminAreaValidator;
+import com.fund.server.addressservice.mapper.AddressMapper;
+import com.fund.server.addressservice.repository.AddressRepository;
+import com.fund.server.addressservice.service.AddressService;
+import com.fund.server.addressservice.validator.AddressValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -25,11 +22,11 @@ import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
-public class AdminAreaServiceImpl implements AdminAreaService {
+public class AddressServiceImpl implements AddressService {
 
-    private final AdminAreaRepository repository;
-    private final AdminAreaValidator validator;
-    private final AdminAreaMapper mapper;
+    private final AddressRepository repository;
+    private final AddressValidator validator;
+    private final AddressMapper mapper;
 
     //sort by code
     private static final Sort DEFAULT_SORT = Sort.by(Sort.Direction.ASC, "code");
@@ -44,9 +41,9 @@ public class AdminAreaServiceImpl implements AdminAreaService {
    * */
 
     @Override
-    public Mono<AdminAreaResponse> create(AdminAreaCreateRequest dto) {
+    public Mono<AddressResponse> create(AddressCreateRequest dto) {
         return Mono.fromCallable(()->{
-            final AdminArea candidate = mapper.toEntity(dto);
+            final Address candidate = mapper.toEntity(dto);
             validator.validator(candidate);
             return candidate;
         }).flatMap(candidate ->{
@@ -59,8 +56,8 @@ public class AdminAreaServiceImpl implements AdminAreaService {
     }
 
     //checkParentCodeExists
-    private Mono<Void> checkParentCodeExists(final AdminArea candidate){
-        if(candidate.getLevel() == AdminLevel.PROVINCE){
+    private Mono<Void> checkParentCodeExists(final Address candidate){
+        if(candidate.getLevel() == AddressLevel.PROVINCE){
             return Mono.empty();
         }
         return repository.existsById(candidate.getParentCode())
@@ -76,11 +73,11 @@ public class AdminAreaServiceImpl implements AdminAreaService {
     }
 
     //ensureCodeIsUnique
-    private Mono<Void> ensureCodeIsUnique(final AdminArea candidate){
+    private Mono<Void> ensureCodeIsUnique(final Address candidate){
         return repository.existsById(candidate.getCode())
                 .flatMap(exists->{
                     if(exists){
-                        return Mono.error(new DuplicateAdminAreaException(candidate.getCode()));
+                        return Mono.error(new DuplicateAddressException(candidate.getCode()));
                     }else {
                         return Mono.empty();
                     }
@@ -89,9 +86,9 @@ public class AdminAreaServiceImpl implements AdminAreaService {
 
     // get by code
     @Override
-    public Mono<AdminAreaResponse> get(String code) {
+    public Mono<AddressResponse> get(String code) {
         return repository.findById(code)
-                .switchIfEmpty(Mono.error(new AdminAreaNotFoundException(code)))
+                .switchIfEmpty(Mono.error(new AddressNotFoundException(code)))
                 .map(mapper::toResponse);
     }
 
@@ -103,7 +100,7 @@ public class AdminAreaServiceImpl implements AdminAreaService {
         return repository.existsById(code)
                 .flatMap(exists ->{
                     if(!exists){
-                        return Mono.error(new AdminAreaNotFoundException(code));
+                        return Mono.error(new AddressNotFoundException(code));
                     }
                     return repository.existsByParentCode(code)
                             .flatMap(hasChildren->{
@@ -117,9 +114,9 @@ public class AdminAreaServiceImpl implements AdminAreaService {
     }
 
     @Override
-    public Mono<AdminAreaResponse> update(String code, AdminAreaUpdateRequest dto) {
+    public Mono<AddressResponse> update(String code, AddressUpdateRequest dto) {
         return repository.findById(code)
-                .switchIfEmpty(Mono.error(new AdminAreaNotFoundException(code)))
+                .switchIfEmpty(Mono.error(new AddressNotFoundException(code)))
                 .flatMap(entity->{
                     mapper.update(entity, dto);
                     return repository.save(entity);
@@ -129,7 +126,7 @@ public class AdminAreaServiceImpl implements AdminAreaService {
     }
 
     @Override
-    public Flux<AdminAreaResponse> list(AdminLevel level, String parentCode) {
+    public Flux<AddressResponse> list(AddressLevel level, String parentCode) {
 
         final boolean hasLevel =Objects.nonNull(level);
         final boolean hasParent = StringUtils.hasText(parentCode);
@@ -151,7 +148,7 @@ public class AdminAreaServiceImpl implements AdminAreaService {
     }
 
     @Override
-    public Flux<AdminAreaSlimResponse> listSlim(AdminLevel level, String parentCode) {
+    public Flux<AddressSlimResponse> listSlim(AddressLevel level, String parentCode) {
 
         final boolean hasLevel =Objects.nonNull(level);
         final boolean hasParent = StringUtils.hasText(parentCode);

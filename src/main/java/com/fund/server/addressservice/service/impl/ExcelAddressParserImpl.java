@@ -1,8 +1,8 @@
 package com.fund.server.addressservice.service.impl;
 
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
 import com.fund.server.addressservice.dto.ParsedRow;
-import com.fund.server.addressservice.service.ExcelAdminAreaParser;
+import com.fund.server.addressservice.service.ExcelAddressParser;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferUtils;
@@ -24,7 +24,7 @@ import java.util.*;
     - We use DataFormater ti get cell values as displayer text
  */
 @Component
-public class ExcelAdminAreaParserImpl implements ExcelAdminAreaParser {
+public class ExcelAddressParserImpl implements ExcelAddressParser {
 
     private static final Set<String> REQUIRED_HEADERS = Set.of(
             "code","level","parentcode","namekh","nameen"
@@ -97,7 +97,7 @@ public class ExcelAdminAreaParserImpl implements ExcelAdminAreaParser {
                     continue;
 
                 }
-                final AdminLevel adminLevel = parseLevel(level);
+                final AddressLevel adminLevel = parseLevel(level);
                 out.add(new ParsedRow(r +1, code, adminLevel, parent, nameKh, nameEn));
             }
 
@@ -107,12 +107,12 @@ public class ExcelAdminAreaParserImpl implements ExcelAdminAreaParser {
         return out;
     }
 
-    private AdminLevel parseLevel(final String raw){
+    private AddressLevel parseLevel(final String raw){
         if(raw == null){
             return null;
         }
         final String u = raw.trim().toUpperCase();
-        for (AdminLevel lvl : AdminLevel.values()){
+        for (AddressLevel lvl : AddressLevel.values()){
             if(lvl.name().equals(u)){
                 return lvl;
             }

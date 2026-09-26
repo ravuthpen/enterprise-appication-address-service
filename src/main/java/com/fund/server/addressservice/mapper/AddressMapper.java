@@ -1,11 +1,8 @@
 package com.fund.server.addressservice.mapper;
 
 
-import com.fund.server.addressservice.domain.AdminArea;
-import com.fund.server.addressservice.dto.AdminAreaCreateRequest;
-import com.fund.server.addressservice.dto.AdminAreaResponse;
-import com.fund.server.addressservice.dto.AdminAreaSlimResponse;
-import com.fund.server.addressservice.dto.AdminAreaUpdateRequest;
+import com.fund.server.addressservice.domain.Address;
+import com.fund.server.addressservice.dto.*;
 import org.mapstruct.*;
 
 import java.util.ArrayList;
@@ -17,13 +14,13 @@ import java.util.List;
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
 
 )
-public interface AdminAreaMapper {
+public interface AddressMapper {
 
     @Mapping(target = "path", expression = "java(buildPath(dto.getCode()))")
 //    @Mapping(target = "createAt", ignore = true)
 //    @Mapping(target = "updateAt", ignore = true)
 //    @Mapping(target = "version", ignore = true)
-    AdminArea toEntity(AdminAreaCreateRequest dto);
+    Address toEntity(AddressCreateRequest dto);
     /*
     12 -> [12]
     1201 -> [12, 1201]
@@ -68,8 +65,8 @@ public interface AdminAreaMapper {
     }
 
     // mapper entity to dto
-    AdminAreaResponse toResponse(AdminArea entity);
-    AdminAreaSlimResponse toSlimResponse(AdminArea entity);
+    AddressResponse toResponse(Address entity);
+    AddressSlimResponse toSlimResponse(Address entity);
 
     //    @Mapping(target = "path", ignore = true)
     //    @Mapping(target = "createAt", ignore = true)
@@ -78,6 +75,6 @@ public interface AdminAreaMapper {
     //    @Mapping(target = "level", ignore = true)
     //    @Mapping(target = "code", ignore = true)
     //    @Mapping(target = "parentCode", ignore = true)
-    void update(@MappingTarget  AdminArea target, AdminAreaUpdateRequest dto);
+    void update(@MappingTarget Address target, AddressUpdateRequest dto);
 }
  

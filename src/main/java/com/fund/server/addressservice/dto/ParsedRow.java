@@ -1,6 +1,6 @@
-package com.piseth.java.school.addressservice.dto;
+package com.fund.server.addressservice.dto;
 
-import com.piseth.java.school.addressservice.domain.enumeration.AdminLevel;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
 
 import java.util.Comparator;
 import java.util.regex.Pattern;
@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 public record ParsedRow(
         int lineNumber,
         String code,
-        AdminLevel level,
+        AddressLevel level,
         String parentCode,
         String nameKh,
         String nameEn

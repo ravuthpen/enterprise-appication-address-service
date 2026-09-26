@@ -1,8 +1,8 @@
-package com.piseth.java.school.addressservice.exception;
+package com.fund.server.addressservice.exception;
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
 
-public class ParentNotFoundException extends AdminAreaException{
+public class ParentNotFoundException extends AddressException {
     public ParentNotFoundException( final String parentCode) {
         super(Outcome.PARENTING_MISSING,"Parent not found: "+parentCode);
     }

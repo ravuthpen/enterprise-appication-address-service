@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice.dto;
+package com.fund.server.addressservice.dto;
 
 public record ImportCounter(
         int totalRows,

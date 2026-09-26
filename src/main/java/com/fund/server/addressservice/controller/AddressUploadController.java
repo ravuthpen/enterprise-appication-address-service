@@ -2,7 +2,7 @@ package com.fund.server.addressservice.controller;
 
 
 import com.fund.server.addressservice.dto.UploadSummary;
-import com.fund.server.addressservice.service.AdminAreaImportService;
+import com.fund.server.addressservice.service.AddressImportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -13,9 +13,9 @@ import reactor.core.publisher.Mono;
 @RestController
 @RequestMapping("/api/admin-areas")
 @RequiredArgsConstructor
-public class AdminAreaUploadController {
+public class AddressUploadController {
 
-    private final AdminAreaImportService adminAreaImportService;
+    private final AddressImportService adminAreaImportService;
 
     @PostMapping(value = "/upload-excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.OK)

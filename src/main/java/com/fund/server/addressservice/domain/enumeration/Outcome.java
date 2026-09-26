@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice.domain.enumeration;
+package com.fund.server.addressservice.domain.enumeration;
 
 public enum Outcome {
     INSERTED,

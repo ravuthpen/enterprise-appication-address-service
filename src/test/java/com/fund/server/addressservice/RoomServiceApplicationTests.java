@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice;
+package com.fund.server.addressservice;
 
 import org.springframework.boot.test.context.SpringBootTest;
 

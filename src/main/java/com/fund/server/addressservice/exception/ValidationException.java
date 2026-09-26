@@ -1,8 +1,8 @@
-package com.piseth.java.school.addressservice.exception;
+package com.fund.server.addressservice.exception;
 
-import com.piseth.java.school.addressservice.domain.enumeration.Outcome;
+import com.fund.server.addressservice.domain.enumeration.Outcome;
 
-public class ValidationException extends AdminAreaException{
+public class ValidationException extends AddressException {
     public ValidationException(String message) {
         super(Outcome.VALIDATION,message);
     }

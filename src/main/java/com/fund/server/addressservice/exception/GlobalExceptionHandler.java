@@ -1,4 +1,4 @@
-package com.piseth.java.school.addressservice.exception;
+package com.fund.server.addressservice.exception;
 
 
 import lombok.extern.slf4j.Slf4j;

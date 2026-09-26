@@ -1,8 +1,8 @@
 package com.fund.server.addressservice.validator;
 
 
-import com.fund.server.addressservice.domain.AdminArea;
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
+import com.fund.server.addressservice.domain.Address;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
 import com.fund.server.addressservice.exception.ValidationException;
 import org.springframework.stereotype.Component;
 
@@ -10,12 +10,12 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 
 @Component
-public class AdminAreaValidator {
+public class AddressValidator {
 
     private static final Pattern CODE_PATTERN = Pattern.compile( "^\\d{2}(?:\\d{2}){0,3}$"); // 2,4,6 or 8 digit or (ex: 12, 1201, 120101, 12010101)
 
     //no database assessing
-    public void validator(AdminArea request){
+    public void validator(Address request){
 
         if(Objects.isNull(request)){
             throw new ValidationException("request is required");
@@ -42,7 +42,7 @@ public class AdminAreaValidator {
         }
 
         //validate on parent code (path code)
-        if(request.getLevel() == AdminLevel.PROVINCE){
+        if(request.getLevel() == AddressLevel.PROVINCE){
 
             if(request.getParentCode() != null){
                 throw  new ValidationException("Parent code must be null for PROVINCE");

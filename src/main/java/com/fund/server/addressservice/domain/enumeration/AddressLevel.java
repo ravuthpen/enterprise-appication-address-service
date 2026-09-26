@@ -4,7 +4,7 @@ package com.fund.server.addressservice.domain.enumeration;
 import lombok.Getter;
 
 @Getter
-public enum AdminLevel {
+public enum AddressLevel {
 
     PROVINCE, DISTRICT,COMMUNE, VILLAGE;
 

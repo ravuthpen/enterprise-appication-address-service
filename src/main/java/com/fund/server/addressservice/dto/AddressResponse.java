@@ -1,7 +1,7 @@
 package com.fund.server.addressservice.dto;
 
 
-import com.fund.server.addressservice.domain.enumeration.AdminLevel;
+import com.fund.server.addressservice.domain.enumeration.AddressLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,10 +14,10 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AdminAreaResponse {
+public class AddressResponse {
     private String code;
 
-    private AdminLevel level;
+    private AddressLevel level;
     private String parentCode;
     private String nameKh;
     private String nameEn;

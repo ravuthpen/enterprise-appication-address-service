@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AdminAreaUpdateRequest {
+public class AddressUpdateRequest {
     @NotBlank
     private String nameKh;
     @NotBlank
